@@ -1,48 +1,43 @@
-// AI WORKFORCE - CONFIGURAZIONE DEI 50 RUOLI
+// =====================================
+// AI WORKFORCE - 50 AGENTI
+// =====================================
 
 (() => {
 
-const createGroup = (division, group, tasks, prefix, start) =>
-tasks.map((role, i) => ({
-id: `${prefix}-${String(start+i).padStart(2,"0")}`,
-division,
-group,
-role,
-status: "INATTIVO",
-canSpend: false,
-canPurchase: false,
-canPublish: false
-}));
+const divisions = [
 
-const affiliate = [
+{
+name: "AFFILIATE MARKETING",
+prefix: "AFF",
+groups: [
 ["Tecnologia", [
 "Ricerca prodotti tecnologici",
 "Analisi caratteristiche",
-"Verifica prezzi e commissioni",
-"Ricerca recensioni attendibili",
+"Verifica commissioni",
+"Analisi recensioni",
 "Creazione contenuti"
 ]],
 ["Casa", [
-"Ricerca prodotti per la casa",
+"Ricerca prodotti casa",
 "Analisi tendenze",
 "Confronto prodotti",
 "Creazione guide"
 ]],
 ["Fitness", [
 "Ricerca prodotti fitness",
-"Verifica caratteristiche e sicurezza",
+"Verifica sicurezza",
 "Confronto prodotti",
 "Creazione contenuti"
 ]],
 ["Animali", [
-"Ricerca prodotti per animali",
-"Verifica caratteristiche",
+"Ricerca prodotti animali",
+"Analisi caratteristiche",
 "Confronto prodotti",
 "Creazione contenuti"
 ]],
 ["Bellezza", [
 "Ricerca prodotti beauty",
-"Verifica ingredienti e dichiarazioni",
+"Analisi ingredienti",
 "Confronto prodotti",
 "Creazione contenuti"
 ]],
@@ -53,81 +48,93 @@ const affiliate = [
 "Creazione contenuti"
 ]],
 ["Accessori", [
-"Ricerca accessori interessanti",
+"Ricerca accessori",
 "Analisi tendenze",
-"Verifica prezzi e commissioni",
+"Verifica commissioni",
 "Ottimizzazione SEO",
 "Analisi risultati"
 ]]
-];
+]
+},
 
-const digital = [
+{
+name: "PRODOTTI DIGITALI",
+prefix: "DIG",
+groups: [
 ["Ebook e guide", [
 "Ricerca argomenti",
 "Creazione scalette",
-"Scrittura contenuti",
+"Scrittura ebook",
 "Controllo qualità"
 ]],
 ["Template", [
-"Creazione template Excel",
-"Creazione template Notion",
+"Creazione Excel",
+"Creazione Notion",
 "Creazione planner",
 "Verifica funzionalità"
 ]],
 ["Grafica digitale", [
-"Ricerca idee grafiche",
+"Ricerca idee",
 "Creazione concept",
-"Preparazione prodotti",
+"Preparazione grafiche",
 "Controllo qualità"
 ]],
 ["Risorse aziendali", [
 "Creazione documenti",
-"Creazione modelli aziendali",
-"Creazione pacchetti social",
+"Modelli aziendali",
+"Pacchetti social",
 "Verifica prodotti"
 ]],
 ["Ricerca e vendite", [
 "Analisi mercato",
 "Analisi prezzi",
-"Preparazione schede vendita",
+"Schede vendita",
 "Ottimizzazione SEO"
 ]]
+]
+}
+
 ];
 
-let agents = [];
-let n = 1;
+const agents = [];
 
-affiliate.forEach(([group, tasks]) => {
-agents.push(...createGroup(
-"AFFILIATE_MARKETING",
-group,
-tasks,
-"AFF",
-n
-));
-n += tasks.length;
+for (const division of divisions) {
+
+let number = 1;
+
+for (const [group, tasks] of division.groups) {
+
+for (const task of tasks) {
+
+agents.push({
+id: `${division.prefix}-${String(number).padStart(2,"0")}`,
+division: division.name,
+group: group,
+role: task,
+status: "INATTIVO",
+earnings: 0,
+canSpend: false,
+canPurchase: false,
+canPublish: false
 });
 
-n = 1;
+number++;
 
-digital.forEach(([group, tasks]) => {
-agents.push(...createGroup(
-"DIGITAL_PRODUCTS",
-group,
-tasks,
-"DIG",
-n
-));
-n += tasks.length;
-});
+}
+}
+}
 
-window.AI_WORKFORCE_ROLES = {
+const configuration = {
+
 name: "AI WORKFORCE",
+
 totalAgents: agents.length,
+
 divisions: {
 affiliateMarketing: 30,
 digitalProducts: 20
 },
+
 financialRules: {
 initialBudget: 0,
 externalFunding: false,
@@ -136,9 +143,20 @@ automaticSpending: false,
 requireConfirmedFunds: true,
 requireApproval: true
 },
-agents
+
+agents: agents
+
 };
 
-console.log("AI WORKFORCE:", agents.length, "ruoli configurati");
+if (agents.length !== 50) {
+throw new Error("ERRORE: numero agenti diverso da 50");
+}
+
+window.AI_WORKFORCE_ROLES = configuration;
+
+console.log("AI WORKFORCE configurato!");
+console.log("Totale agenti:", agents.length);
+console.log("Affiliate:", 30);
+console.log("Prodotti digitali:", 20);
 
 })();
