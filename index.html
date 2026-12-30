@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI WORKFORCE</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#080d18;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+
+header{
+height:75px;
+padding:20px 30px;
+background:#101827;
+border-bottom:1px solid #26334a;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+letter-spacing:2px;
+color:#8b7cff;
+}
+
+nav button{
+background:#1b2940;
+border:0;
+color:white;
+padding:12px 18px;
+margin-left:7px;
+border-radius:8px;
+cursor:pointer;
+}
+
+nav button.active{
+background:#7357ef;
+}
+
+main{
+max-width:1500px;
+margin:auto;
+padding:35px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.earnings{
+text-align:center;
+padding:55px 20px;
+background:linear-gradient(135deg,#151f35,#101827);
+border:1px solid #283653;
+border-radius:18px;
+margin-bottom:30px;
+}
+
+.earnings small{
+color:#9caac3;
+letter-spacing:3px;
+}
+
+.amount{
+font-size:65px;
+font-weight:bold;
+color:#65e6a1;
+margin:18px 0;
+}
+
+.subtitle{color:#8e9bb1}
+
+.panel{
+background:#111b2c;
+border:1px solid #283653;
+border-radius:14px;
+padding:25px;
+margin-bottom:25px;
+}
+
+.panel h2{margin-top:0}
+
+.muted{color:#8999b3}
+
+.problem{
+padding:15px;
+background:#19263a;
+border-radius:9px;
+color:#c6d2e6;
+}
+
+.primary{
+background:#7357ef;
+color:white;
+border:0;
+border-radius:9px;
+padding:15px 23px;
+font-size:15px;
+cursor:pointer;
+}
+
+.primary:hover{background:#876fff}
+
+.toolbar{
+display:flex;
+gap:10px;
+align-items:center;
+flex-wrap:wrap;
+margin-bottom:15px;
+}
+
+.toolbar button{
+background:#202e45;
+color:white;
+border:1px solid #354763;
+border-radius:7px;
+padding:10px 15px;
+cursor:pointer;
+}
+
+#zoomValue{color:#aab8d0}
+
+#viewport{
+height:70vh;
+min-height:400px;
+overflow:hidden;
+background:#080e1b;
+border:1px solid #30415e;
+border-radius:12px;
+position:relative;
+cursor:grab;
+touch-action:none;
+}
+
+#viewport.dragging{cursor:grabbing}
+
+#world{
+position:absolute;
+left:0;
+top:0;
+transform-origin:0 0;
+display:grid;
+grid-template-columns:repeat(10,150px);
+gap:14px;
+padding:25px;
+}
+
+.phone{
+width:150px;
+height:245px;
+background:#111c30;
+border:2px solid #344561;
+border-radius:17px;
+padding:12px;
+cursor:pointer;
+overflow:hidden;
+}
+
+.phone:hover{border-color:#8b7cff}
+
+.phone-top{
+background:#202e45;
+border-radius:7px;
+padding:7px;
+text-align:center;
+font-size:12px;
+}
+
+.phone-screen{
+height:165px;
+margin-top:10px;
+border-radius:8px;
+background:#091321;
+padding:12px 7px;
+text-align:center;
+}
+
+.phone-title{
+font-size:12px;
+color:#a99aff;
+margin-bottom:15px;
+}
+
+.phone-status{
+color:#ffb45c;
+font-size:11px;
+margin:12px 0;
+}
+
+.phone-text{
+font-size:10px;
+color:#8293ad;
+line-height:1.6;
+}
+
+.sales{
+display:flex;
+justify-content:space-between;
+padding:17px;
+border-bottom:1px solid #283653;
+}
+
+.empty{
+padding:30px;
+text-align:center;
+color:#8e9bb1;
+}
+
+#detail{
+display:none;
+margin-top:20px;
+}
+
+footer{
+text-align:center;
+color:#62718a;
+padding:25px;
+font-size:12px;
+}
+
+@media(max-width:700px){
+header{
+height:auto;
+padding:15px;
+display:block;
+}
+nav{margin-top:15px}
+nav button{margin:3px;padding:10px}
+main{padding:15px}
+.amount{font-size:45px}
+.earnings{padding:35px 10px}
+#viewport{height:65vh}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">AI WORKFORCE</div>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Dashboard</button>
+<button onclick="showPage('screens',this)">50 AI</button>
+<button onclick="showPage('sales',this)">Vendite</button>
+</nav>
+</header>
+
+<main>
+
+<!-- DASHBOARD PRINCIPALE -->
+
+<section id="home" class="page active">
+
+<div class="earnings">
+<small>GUADAGNI NETTI CONFERMATI</small>
+<div class="amount">€ 0,00</div>
+<div class="subtitle">AI WORKFORCE</div>
+</div>
+
+<div class="panel">
+<h2>AI che non funzionano</h2>
+
+<div class="problem">
+Nessun agente ancora collegato.
+Quando collegheremo le AI, qui compariranno
+esclusivamente quelle che presentano problemi.
+</div>
+</div>
+
+<div class="panel">
+<h2>Sala operativa</h2>
+<p class="muted">
+Visualizza tutte le 50 postazioni in un'unica schermata.
+</p>
+
+<button class="primary"
+onclick="showPage('screens',document.querySelectorAll('nav button')[1])">
+VISUALIZZA LE 50 AI
+</button>
+</div>
+
+</section>
+
+
+<!-- 50 SCHERMI -->
+
+<section id="screens" class="page">
+
+<div class="panel">
+<h2>SALA OPERATIVA – 50 AI</h2>
+<p class="muted">
+Anteprima delle 50 postazioni.
+Gli agenti reali verranno collegati successivamente.
+</p>
+
+<div class="toolbar">
+<button onclick="zoom(-0.15)">−</button>
+<span id="zoomValue">55%</span>
+<button onclick="zoom(0.15)">+</button>
+<button onclick="resetZoom()">RESET</button>
+</div>
+
+<div id="viewport">
+<div id="world"></div>
+</div>
+
+<div id="detail" class="panel">
+<h3 id="detailTitle"></h3>
+<p id="detailText" class="muted"></p>
+<button class="primary" onclick="closeDetail()">CHIUDI</button>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- VENDITE / VISTA IPHONE -->
+
+<section id="sales" class="page">
+
+<div class="earnings">
+<small>GUADAGNI TOTALI</small>
+<div class="amount">€ 0,00</div>
+<div class="subtitle">Incassi netti confermati</div>
+</div>
+
+<div class="panel">
+<h2>Le mie vendite</h2>
+
+<div id="saleList" class="empty">
+Nessuna vendita registrata.
+<br><br>
+Qui appariranno le vendite reali,
+con il rispettivo guadagno.
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+AI WORKFORCE · Sistema di gestione centrale
+</footer>
+
+<script>
+
+function showPage(id,button){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+document.getElementById(id)
+.classList.add('active');
+
+document.querySelectorAll('nav button')
+.forEach(b=>b.classList.remove('active'));
+
+if(button)button.classList.add('active');
+}
+
+
+// CREAZIONE DELLE 50 POSTAZIONI
+
+const world=document.getElementById('world');
+
+for(let i=1;i<=50;i++){
+
+const phone=document.createElement('div');
+
+phone.className='phone';
+
+phone.innerHTML=`
+<div class="phone-top">AI ${String(i).padStart(2,'0')}</div>
+<div class="phone-screen">
+<div class="phone-title">AI WORKFORCE</div>
+<div class="phone-status">NON COLLEGATA</div>
+<div class="phone-text">
+In attesa di configurazione.
+<br><br>
+Nessuna attività reale.
+</div>
+</div>
+`;
+
+phone.onclick=()=>openDetail(i);
+
+world.appendChild(phone);
+
+}
+
+
+// DETTAGLI AI
+
+function openDetail(i){
+
+document.getElementById('detail').style.display='block';
+
+document.getElementById('detailTitle').textContent=
+'AI '+String(i).padStart(2,'0');
+
+document.getElementById('detailText').textContent=
+'Questa postazione è ancora un segnaposto. '+
+'Collegheremo successivamente il suo agente software, '+
+'le attività, gli errori e la cronologia reale.';
+
+}
+
+function closeDetail(){
+document.getElementById('detail').style.display='none';
+}
+
+
+// ZOOM E SPOSTAMENTO
+
+let scale=0.55;
+let x=15;
+let y=15;
+
+const viewport=document.getElementById('viewport');
+
+function updateWorld(){
+
+world.style.transform=
+`translate(${x}px,${y}px) scale(${scale})`;
+
+document.getElementById('zoomValue').textContent=
+Math.round(scale*100)+'%';
+
+}
+function zoom(amount){
+
+scale=Math.max(0.2,Math.min(2,scale+amount));
+
+updateWorld();
+
+}
+
+function resetZoom(){
+
+scale=0.55;
+x=15;
+y=15;
+
+updateWorld();
+
+}
+
+let dragging=false;
+let startX=0;
+let startY=0;
+let moved=false;
+
+viewport.addEventListener('pointerdown',e=>{
+
+dragging=true;
+moved=false;
+
+startX=e.clientX-x;
+startY=e.clientY-y;
+
+viewport.classList.add('dragging');
+viewport.setPointerCapture(e.pointerId);
+
+});
+
+viewport.addEventListener('pointermove',e=>{
+
+if(!dragging)return;
+
+if(Math.abs(e.clientX-(startX+x))>3 ||
+Math.abs(e.clientY-(startY+y))>3){
+moved=true;
+}
+
+x=e.clientX-startX;
+y=e.clientY-startY;
+
+updateWorld();
+
+});
+
+function stopDragging(){
+
+dragging=false;
+viewport.classList.remove('dragging');
+
+}
+
+viewport.addEventListener('pointerup',stopDragging);
+viewport.addEventListener('pointercancel',stopDragging);
+
+viewport.addEventListener('wheel',e=>{
+
+e.preventDefault();
+
+const rect=viewport.getBoundingClientRect();
+
+const mouseX=e.clientX-rect.left;
+const mouseY=e.clientY-rect.top;
+
+const oldScale=scale;
+
+scale=Math.max(0.2,Math.min(2,
+scale+(e.deltaY<0?0.08:-0.08)));
+
+const factor=scale/oldScale;
+
+x=mouseX-(mouseX-x)*factor;
+y=mouseY-(mouseY-y)*factor;
+
+updateWorld();
+
+},{passive:false});
+
+updateWorld();
+
+</script>
+
+</body>
+</html>
